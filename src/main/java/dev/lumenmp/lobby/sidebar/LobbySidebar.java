@@ -28,7 +28,7 @@ public final class LobbySidebar {
     private static final long REFRESH_INTERVAL_SECONDS = 5;
 
     private static final TranslationKey SIDEBAR_KEY =
-            TranslationKeys.BASE_KEY.append("lobby").append("sidebar");
+            LobbyPlugin.BASE_KEY.append("sidebar");
     private static final TranslationKey TITLE_KEY = SIDEBAR_KEY.append("title");
     private static final TranslationKey RANK_KEY = SIDEBAR_KEY.append("rank");
     private static final TranslationKey COINS_KEY = SIDEBAR_KEY.append("coins");

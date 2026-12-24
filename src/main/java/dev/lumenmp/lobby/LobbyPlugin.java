@@ -5,15 +5,14 @@ import dev.lumenmp.lobby.command.PlayerCommands;
 import dev.lumenmp.lobby.listener.PlayerListener;
 import dev.lumenmp.lobby.sidebar.LobbySidebar;
 import dev.lumenmp.paper.LumenEngine;
+import dev.lumenmp.paper.TranslationKeys;
 import org.bukkit.Location;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import static dev.kurai.i18n4j.TranslationKey.translationKey;
-
 public final class LobbyPlugin extends JavaPlugin {
 
-    public static final TranslationKey BASE_KEY = translationKey("lobby");
+    public static final TranslationKey BASE_KEY = TranslationKeys.BASE_KEY.append("lobby");
 
     private LumenEngine engine;
 
