@@ -2,14 +2,16 @@ package dev.lumenmp.lobby.listener;
 
 import dev.lumenmp.lobby.LobbyPlugin;
 import dev.lumenmp.lobby.sidebar.LobbySidebar;
+import dev.lumenmp.paper.player.LumenPlayer;
 import io.papermc.paper.event.player.PlayerClientLoadedWorldEvent;
+import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.meta.FireworkMeta;
@@ -17,6 +19,9 @@ import org.bukkit.inventory.meta.FireworkMeta;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+
+import static dev.kurai.i18n4j.TranslationKey.translationKey;
+import static net.kyori.adventure.text.Component.text;
 
 public final class PlayerListener implements Listener {
 
@@ -47,7 +52,27 @@ public final class PlayerListener implements Listener {
 
         this.plugin.getServer().getScheduler().runTaskAsynchronously(this.plugin, () -> {
             if (this.hasActiveRank(player.getUniqueId())) {
+                final String rankTypeId =
+                        this.plugin
+                                .engine()
+                                .client()
+                                .rankService()
+                                .findActiveRanksByOwner(player.getUniqueId())
+                                .stream()
+                                .findFirst()
+                                .orElseThrow()
+                                .rankType();
+
                 player.getScheduler().run(this.plugin, _ -> this.launchFirework(player), null);
+                for (final Player receiver : Bukkit.getOnlinePlayers()) {
+                    final LumenPlayer lumenPlayer = this.plugin.engine().player(receiver);
+                    lumenPlayer.sendMessage(
+                            LobbyPlugin.BASE_KEY.append("join_message"),
+                            lumenPlayer
+                                    .render(translationKey("rank.%s.display".formatted(rankTypeId)))
+                                    .appendSpace()
+                                    .append(text(player.getName()).decoration(TextDecoration.BOLD, false)));
+                }
             }
         });
     }
